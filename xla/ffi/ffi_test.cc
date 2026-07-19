@@ -291,7 +291,7 @@ TEST(FfiTest, DecodeExtension) {
 
   bool handler_called = false;
 
-  auto handler = Ffi::Bind().Ctx<FfiExtension<MyExtension>>().To(
+  auto handler = Ffi::Bind().Ctx<Extension<MyExtension>>().To(
       [&](const MyExtension* ext) -> absl::Status {
         EXPECT_NE(ext, nullptr);
         EXPECT_EQ(ext->my_data, 42);
@@ -320,7 +320,7 @@ TEST(FfiTest, DecodeExtensionNotFound) {
   test_ext.my_data = 42;
   bool handler_called = false;
 
-  auto handler = Ffi::Bind().Ctx<FfiExtension<AnotherExtension>>().To(
+  auto handler = Ffi::Bind().Ctx<Extension<AnotherExtension>>().To(
       [&](const AnotherExtension* ext) -> absl::Status {
         handler_called = true;
         return absl::OkStatus();
