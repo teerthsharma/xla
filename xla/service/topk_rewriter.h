@@ -38,8 +38,10 @@ namespace xla {
 class TopkRewriter : public HloModulePass {
  public:
   explicit TopkRewriter(std::function<bool(const HloSortInstruction*, int64_t)>
-                            is_profitable_to_convert)
-      : is_profitable_to_convert_(std::move(is_profitable_to_convert)) {}
+                            is_profitable_to_convert,
+                        bool allow_non_zero_start_slices = false)
+      : is_profitable_to_convert_(std::move(is_profitable_to_convert)),
+        allow_non_zero_start_slices_(allow_non_zero_start_slices) {}
 
   absl::string_view name() const override { return "topk-rewriter"; }
 
@@ -61,6 +63,7 @@ class TopkRewriter : public HloModulePass {
   // converted into a custom call.
   std::function<bool(const HloSortInstruction*, int64_t)>
       is_profitable_to_convert_;
+  bool allow_non_zero_start_slices_;
 
   // Matches the input to the sort+iota+slice pattern and converts to custom
   // call if profitable. Returns the custom call if one was created.
