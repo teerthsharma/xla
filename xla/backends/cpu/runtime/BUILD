@@ -158,6 +158,7 @@ cc_library(
     hdrs = ["function_library.h"],
     deps = [
         ":kernel_c_api",
+        "//xla/backends/cpu:msan_emulated_tls",
         "//xla/tsl/lib/gtl:int_type",
         "//xla/tsl/platform:status_macros",
         "//xla/tsl/platform:statusor",

@@ -41,6 +41,7 @@ filegroup(
     srcs = [
         "alignment.h",
         "buffer_allocation_info.h",
+        "msan_emulated_tls.h",
     ],
     visibility = internal_visibility([":friends"]),
 )
@@ -83,6 +84,19 @@ cc_library(
         "//xla/ffi/api:c_api",
         "//xla/ffi/api:c_api_internal",
     ],
+)
+
+cc_library(
+    name = "msan_emulated_tls",
+    srcs = ["msan_emulated_tls.cc"],
+    hdrs = ["msan_emulated_tls.h"],
+    deps = ["@com_google_absl//absl/base:config"],
+)
+
+filegroup(
+    name = "msan_emulated_tls_srcs",
+    srcs = ["msan_emulated_tls.cc"],
+    visibility = internal_visibility([":friends"]),
 )
 
 onednn_graph_cc_library(
